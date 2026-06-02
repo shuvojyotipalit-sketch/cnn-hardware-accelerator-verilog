@@ -1,0 +1,42 @@
+module cnn_top(
+
+    input signed [7:0] p00,p01,p02,
+    input signed [7:0] p10,p11,p12,
+    input signed [7:0] p20,p21,p22,
+
+    output [15:0] final_out
+
+);
+
+wire signed [31:0] conv_result;
+wire signed [31:0] relu_result;
+
+conv3x3 conv_inst(
+
+    .p00(p00), .p01(p01), .p02(p02),
+    .p10(p10), .p11(p11), .p12(p12),
+    .p20(p20), .p21(p21), .p22(p22),
+
+    .k00(1), .k01(0), .k02(-1),
+    .k10(1), .k11(0), .k12(-1),
+    .k20(1), .k21(0), .k22(-1),
+
+    .conv_out(conv_result)
+);
+
+relu relu_inst(
+    .din(conv_result),
+    .dout(relu_result)
+);
+
+maxpool2x2 pool_inst(
+
+    .p0(relu_result[15:0]),
+    .p1(16'd5),
+    .p2(16'd12),
+    .p3(16'd8),
+
+    .max_out(final_out)
+);
+
+endmodule
