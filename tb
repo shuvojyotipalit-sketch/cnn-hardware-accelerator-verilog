@@ -1,0 +1,40 @@
+`timescale 1ns/1ps
+
+module cnn_tb;
+
+reg signed [7:0] p00,p01,p02;
+reg signed [7:0] p10,p11,p12;
+reg signed [7:0] p20,p21,p22;
+
+wire [15:0] final_out;
+
+cnn_top DUT(
+    .p00(p00), .p01(p01), .p02(p02),
+    .p10(p10), .p11(p11), .p12(p12),
+    .p20(p20), .p21(p21), .p22(p22),
+    .final_out(final_out)
+);
+
+initial begin
+
+    p00=1;
+    p01=2;
+    p02=3;
+
+    p10=4;
+    p11=5;
+    p12=6;
+
+    p20=7;
+    p21=8;
+    p22=9;
+
+    #20;
+
+    $display("Final Output = %d", final_out);
+
+    #20;
+    $finish;
+end
+
+endmodule
