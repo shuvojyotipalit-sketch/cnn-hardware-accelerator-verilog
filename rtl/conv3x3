@@ -1,0 +1,49 @@
+module conv3x3(
+
+    input signed [7:0] p00,
+    input signed [7:0] p01,
+    input signed [7:0] p02,
+
+    input signed [7:0] p10,
+    input signed [7:0] p11,
+    input signed [7:0] p12,
+
+    input signed [7:0] p20,
+    input signed [7:0] p21,
+    input signed [7:0] p22,
+
+    input signed [7:0] k00,
+    input signed [7:0] k01,
+    input signed [7:0] k02,
+
+    input signed [7:0] k10,
+    input signed [7:0] k11,
+    input signed [7:0] k12,
+
+    input signed [7:0] k20,
+    input signed [7:0] k21,
+    input signed [7:0] k22,
+
+    output signed [31:0] conv_out
+);
+
+wire signed [15:0] m0,m1,m2,m3,m4,m5,m6,m7,m8;
+
+assign m0 = p00*k00;
+assign m1 = p01*k01;
+assign m2 = p02*k02;
+
+assign m3 = p10*k10;
+assign m4 = p11*k11;
+assign m5 = p12*k12;
+
+assign m6 = p20*k20;
+assign m7 = p21*k21;
+assign m8 = p22*k22;
+
+assign conv_out =
+        m0+m1+m2+
+        m3+m4+m5+
+        m6+m7+m8;
+
+endmodule
