@@ -1,0 +1,17 @@
+module maxpool2x2(
+    input  [15:0] p0,
+    input  [15:0] p1,
+    input  [15:0] p2,
+    input  [15:0] p3,
+    output [15:0] max_out
+);
+
+wire [15:0] max1;
+wire [15:0] max2;
+
+assign max1 = (p0 > p1) ? p0 : p1;
+assign max2 = (p2 > p3) ? p2 : p3;
+
+assign max_out = (max1 > max2) ? max1 : max2;
+
+endmodule
